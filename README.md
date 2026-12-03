@@ -18,6 +18,9 @@ Shared by both, in the repo root:
 | `evaluate.py` | Scores any model on the test set: valid JSON, all fields right, accuracy per field |
 | `common.py` | Helpers used by everything above |
 
+**Theme day:** follow [WORKFLOW.md](WORKFLOW.md) to agree on the AI job and the
+data format *before* generating anything.
+
 Only Python 3.10+ is needed. Run every command **from the repo root**.
 Generated data goes to `data/`, which is in `.gitignore`.
 
