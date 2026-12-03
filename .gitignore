@@ -1,0 +1,9 @@
+# Generated data and models stay on your PC
+data/
+*.gguf
+*.safetensors
+*.bin
+outputs/
+__pycache__/
+.venv/
+venv/

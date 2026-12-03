@@ -1,0 +1,52 @@
+{
+  "name": "extract_person",
+  "_comment": "EXAMPLE task. On theme day copy this file, keep the structure, change everything else. Romanian inputs, English field names.",
+
+  "student_system": "Extract the person's details from the message as JSON with the fields lastName, firstName, birthDate (YYYY-MM-DD), city, phone. Use null for anything not in the message.",
+
+  "teacher_instruction": "You extract personal details from short messages written in Romanian. Copy names, cities and phone numbers exactly as written in the message.",
+
+  "input_instruction": "Write one short message in Romanian in which a person gives some of their personal details to an office clerk, in a chat or a form comment.",
+
+  "fields": {
+    "lastName":  { "type": "string", "grounded": true, "description": "family name" },
+    "firstName": { "type": "string", "grounded": true, "description": "given name(s)" },
+    "birthDate": { "type": "date", "description": "convert any written date to YYYY-MM-DD" },
+    "city":      { "type": "string", "grounded": true },
+    "phone":     { "type": "string", "grounded": true, "description": "as written in the message" }
+  },
+
+  "scenarios": [
+    "renewing an identity card",
+    "registering a new address",
+    "asking about a tax certificate",
+    "booking an appointment at the town hall",
+    "applying for a parking permit",
+    "correcting a mistake on a document"
+  ],
+  "personas": [
+    "an elderly person who writes slowly and formally",
+    "a student in a hurry",
+    "a parent writing for their child",
+    "someone who writes without diacritics",
+    "someone who makes small typos",
+    "an office worker writing very politely"
+  ],
+  "styles": ["plain sentence", "list with dashes", "chat message", "formal letter opening", "mixed order of details"],
+  "lengths": ["one sentence", "two or three sentences", "a short paragraph"],
+
+  "seed_examples": [
+    {
+      "input": "Buna ziua, ma numesc Popescu Ion, sunt nascut pe 12.03.1998 in Cluj-Napoca. Ma puteti suna la 0722 123 456.",
+      "output": { "lastName": "Popescu", "firstName": "Ion", "birthDate": "1998-03-12", "city": "Cluj-Napoca", "phone": "0722 123 456" }
+    },
+    {
+      "input": "Doresc o programare pentru buletin. Ionescu Maria, Timișoara.",
+      "output": { "lastName": "Ionescu", "firstName": "Maria", "birthDate": null, "city": "Timișoara", "phone": null }
+    },
+    {
+      "input": "- nume: Dumitrescu\n- prenume: Andrei Mihai\n- data nasterii: 3 ianuarie 2001\n- tel 0745987654",
+      "output": { "lastName": "Dumitrescu", "firstName": "Andrei Mihai", "birthDate": "2001-01-03", "city": null, "phone": "0745987654" }
+    }
+  ]
+}
